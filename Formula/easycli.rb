@@ -1,8 +1,8 @@
 class Easycli < Formula
   desc "EasyCLI — in-terminal autocomplete for zsh"
   homepage "https://github.com/azoulaynoam/EasyCLI"
-  url "https://github.com/azoulaynoam/EasyCLI/archive/refs/tags/v1.0.5.tar.gz"
-  sha256 "f37797fbf12043e0cecd69f901a05ec1129f226861860da4617cc44d11669b35"
+  url "https://github.com/azoulaynoam/EasyCLI/archive/refs/tags/v1.0.6.tar.gz"
+  sha256 "cff4a9d29bce9a9801ac796c201f527544b43079a7f0d14bfe3c352205a667ea"
   license "MIT"
   head "https://github.com/azoulaynoam/EasyCLI.git", branch: "main"
 
