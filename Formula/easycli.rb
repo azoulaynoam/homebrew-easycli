@@ -1,8 +1,8 @@
 class Easycli < Formula
   desc "EasyCLI — in-terminal autocomplete for zsh"
   homepage "https://github.com/azoulaynoam/EasyCLI"
-  url "https://github.com/azoulaynoam/EasyCLI/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "77ac3a34e8f061cd6cc3f52e53f1ea4e4fc9b3600ce31504743f6eb15dcb082a"
+  url "https://github.com/azoulaynoam/EasyCLI/archive/refs/tags/v1.0.2.tar.gz"
+  sha256 "f1d5b82913056e1522de207d2524b88e27a77c679e681368396848897f736260"
   license "MIT"
   head "https://github.com/azoulaynoam/EasyCLI.git", branch: "main"
 
@@ -12,7 +12,6 @@ class Easycli < Formula
     system "cargo", "install", *std_cargo_args(path: "crates/engine")
     pkgshare.install "zsh/easycli.zsh"
     (pkgshare/"specs").install Dir["specs/bundled/*.json"]
-    (bin/"cli-autocomplete").make_symlink bin/"easycli"
   end
 
   def caveats
@@ -24,7 +23,9 @@ class Easycli < Formula
       Then restart zsh or run: source ~/.zshrc
 
       Optional bundled command specs:
-        export CLI_AC_SPECS_DIR="#{pkgshare}/specs"
+        export EASYCLI_SPECS_DIR="#{pkgshare}/specs"
+
+      Remove ~/.local/bin/cli-autocomplete if an old install shadows this formula on PATH.
     EOS
   end
 
